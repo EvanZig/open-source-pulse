@@ -155,7 +155,7 @@ export function TopNav({ onToggleSidebar, isSidebarOpen, activeItem, onSelectIte
                     Mark all as read
                   </button>
                 </div>
-                <div className="app-scrollbar flex max-h-[300px] flex-col gap-2 overflow-y-auto pr-1">
+                <div className="app-scrollbar flex max-h-75 flex-col gap-2 overflow-y-auto pr-1">
                   {mockNotifications.map((n) => (
                     <div
                       key={n.id}

@@ -53,8 +53,8 @@ export function HomeLayout({ issues }: HomeLayoutProps) {
   return (
     <main className="relative h-screen overflow-x-visible overflow-y-hidden">
       <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
-        <div className="bg-ctp-pink/10 absolute top-[-20%] left-[-10%] h-[520px] w-[520px] rounded-full blur-[120px]" />
-        <div className="bg-ctp-mauve/10 absolute top-[10%] right-[-5%] h-[420px] w-[420px] rounded-full blur-[130px]" />
+        <div className="bg-ctp-pink/10 absolute top-[-20%] left-[-10%] h-130 w-130 rounded-full blur-[120px]" />
+        <div className="bg-ctp-mauve/10 absolute top-[10%] right-[-5%] h-105 w-105 rounded-full blur-[130px]" />
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(255,255,255,0.04),transparent_55%)]" />
       </div>
 
@@ -155,7 +155,7 @@ export function HomeLayout({ issues }: HomeLayoutProps) {
                   ))}
                 </div>
               ) : (
-                <div className="bg-card/40 text-muted-foreground border-border/60 flex min-h-[260px] flex-col items-center justify-center rounded-2xl border px-6 text-center text-sm">
+                <div className="bg-card/40 text-muted-foreground border-border/60 flex min-h-65 flex-col items-center justify-center rounded-2xl border px-6 text-center text-sm">
                   <Frown className="text-muted-foreground/50 mb-4 h-10 w-10" />
                   <p className="text-foreground text-base font-semibold">No issues found</p>
                   <p className="text-muted-foreground mt-2 max-w-md">
@@ -164,7 +164,7 @@ export function HomeLayout({ issues }: HomeLayoutProps) {
                 </div>
               )
             ) : (
-              <div className="bg-card/40 text-muted-foreground border-border/60 flex min-h-[260px] flex-col items-center justify-center rounded-2xl border px-6 text-center text-sm">
+              <div className="bg-card/40 text-muted-foreground border-border/60 flex min-h-65 flex-col items-center justify-center rounded-2xl border px-6 text-center text-sm">
                 <p className="text-foreground text-base font-semibold">
                   {activeNavItem === 'My Issues' ? 'No active issues yet.' : 'Nothing saved yet.'}
                 </p>

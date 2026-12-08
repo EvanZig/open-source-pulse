@@ -63,22 +63,26 @@ export function Sidebar({ className }: SidebarProps) {
 
   return (
     <aside className={cn('flex flex-col gap-3', className)}>
-      {/* Active filters summary */}
-      {totalFilters > 0 && (
-        <div className="bg-ctp-mauve/5 border-ctp-mauve/20 flex items-center justify-between rounded-xl border px-3 py-2.5">
-          <span className="text-foreground/90 text-xs font-medium">
-            {totalFilters} active filter{totalFilters !== 1 ? 's' : ''}
-          </span>
-          <button
-            type="button"
-            onClick={clearAllFilters}
-            className="text-ctp-mauve hover:text-ctp-mauve/70 flex items-center gap-1 text-xs font-medium transition-colors"
-          >
-            <RotateCcw className="h-3 w-3" />
-            Clear all
-          </button>
-        </div>
-      )}
+      {/* Active filters summary — always mounted to avoid layout shift */}
+      <div
+        className={cn(
+          'bg-ctp-mauve/5 border-ctp-mauve/20 flex items-center justify-between rounded-xl border px-3 py-2.5',
+          totalFilters === 0 && 'invisible pointer-events-none',
+        )}
+        aria-hidden={totalFilters === 0}
+      >
+        <span className="text-foreground/90 text-xs font-medium">
+          {totalFilters} active filter{totalFilters !== 1 ? 's' : ''}
+        </span>
+        <button
+          type="button"
+          onClick={clearAllFilters}
+          className="text-ctp-mauve hover:text-ctp-mauve/70 flex items-center gap-1 text-xs font-medium transition-colors"
+        >
+          <RotateCcw className="h-3 w-3" />
+          Clear all
+        </button>
+      </div>
 
       {/* Languages */}
       <div className="bg-card/60 border-border/60 rounded-2xl border p-4">
